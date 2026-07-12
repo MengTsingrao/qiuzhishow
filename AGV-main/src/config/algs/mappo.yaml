@@ -1,0 +1,34 @@
+# --- MAPPO specific parameters ---
+
+action_selector: "soft_policies"
+mask_before_softmax: True
+
+runner: "parallel"
+
+buffer_size: 10 # 经验缓存的最大容量（以 episode 为单位）
+batch_size_run: 10 # 每次 rollout 的 episode 数，即并行运行环境数
+batch_size: 10 # 每次训练的 batch 中的 episode 数
+
+# update the target network every {} training steps
+target_update_interval_or_tau: 0.01
+
+lr: 0.0005
+hidden_dim: 128
+
+obs_agent_id: True  # 每个智能体观测中是否包含其自己的 ID
+obs_last_action: False  # 是否在观测中加入上一步的动作
+obs_individual_obs: False  # 是否使用个体观测
+
+agent_output_type: "pi_logits"
+learner: "ppo_learner"
+entropy_coef: 0.001
+use_rnn: False  # 启用 RNN（如 GRU）结构，适用于部分可观环境
+standardise_returns: False
+standardise_rewards: False
+q_nstep: 10 # 1 corresponds to normal r + gammaV
+critic_type: "cv_critic"
+epochs: 4  # PPO 的每个批次训练 4 个 epoch
+eps_clip: 0.2
+name: "mappo"
+
+t_max: 20050000

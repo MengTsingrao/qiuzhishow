@@ -1,0 +1,81 @@
+AGV-main/
+├── 📁 Astar/                    # A*算法相关模块
+│   ├── custom_map.py           # 自定义地图生成器
+│   └── main.py                 # A*算法主程序（路径规划演示）
+├── 📁 images/                   # 项目图片资源
+│   └── image.png               # 项目示意图
+├── 📁 results/                  # 训练结果和模型文件
+│   ├── models/                 # 预训练模型权重文件
+│   └── sacred/                 # 实验记录和配置
+├── 📁 robotic-warehouse/        # 机器人仓库环境（主版本）
+│   ├── 📁 docs/                # 文档目录
+│   ├── 📁 rware/               # 仓库环境核心模块
+│   │   ├── __init__.py         # 包初始化文件
+│   │   ├── custom_map.py       # 自定义地图配置
+│   │   ├── rendering.py        # 环境渲染模块
+│   │   ├── warehouse_source.py # 仓库环境源码
+│   │   └── warehouse.py        # 仓库环境主类
+│   ├── 📁 tests/               # 测试文件
+│   │   ├── test_env.py         # 环境测试
+│   │   ├── test_goals.py       # 目标测试
+│   │   ├── test_movement.py    # 移动测试
+│   │   └── test_wrappers.py    # 包装器测试
+│   ├── astar_play.py           # A*算法演示游戏
+│   ├── astar.py                # A*路径规划算法
+│   ├── human_play.py           # 人工控制演示
+│   └── setup.py                # 安装配置
+├── 📁 robotic-warehouse_v1/    # 机器人仓库环境（v1版本）
+│   └── [与主版本类似结构]
+├── 📁 src/                      # 多智能体强化学习框架核心
+│   ├── 📁 components/          # 通用组件模块
+│   │   ├── action_selectors.py # 动作选择器
+│   │   ├── episode_buffer.py   # 经验回放缓冲区
+│   │   ├── epsilon_schedules.py# ε-贪心调度器
+│   │   ├── standarize_stream.py# 数据标准化流
+│   │   └── transforms.py       # 数据转换工具
+│   ├── 📁 config/              # 配置文件
+│   │   └── default.yaml        # 默认配置参数
+│   ├── 📁 controllers/         # 智能体控制器
+│   │   ├── basic_controller.py # 基础控制器
+│   │   ├── maddpg_controller.py# MADDPG控制器
+│   │   └── non_shared_controller.py # 非共享控制器
+│   ├── 📁 envs/                # 环境封装模块
+│   │   ├── custom_map.py       # 自定义地图
+│   │   ├── gymma.py            # Gym环境包装器
+│   │   ├── multiagentenv.py    # 多智能体环境基类
+│   │   ├── pz_wrapper.py       # PettingZoo包装器
+│   │   ├── smac_wrapper.py     # SMAC环境包装器
+│   │   ├── smaclite_wrapper.py # SMAC-Lite包装器
+│   │   ├── smacv2_wrapper.py   # SMACv2包装器
+│   │   ├── vmas_wrapper.py     # VMAS包装器
+│   │   └── wrappers.py         # 环境包装器基类
+│   ├── 📁 learners/            # 学习算法模块
+│   │   ├── actor_critic_learner.py     # Actor-Critic学习器
+│   │   ├── actor_critic_pac_dcg_learner.py # PAC-DCG学习器
+│   │   ├── actor_critic_pac_learner.py # PAC学习器
+│   │   ├── coma_learner.py     # COMA算法学习器
+│   │   ├── maddpg_learner.py   # MADDPG学习器
+│   │   ├── ppo_learner.py      # PPO学习器
+│   │   ├── q_learner.py        # Q学习器
+│   │   └── qtran_learner.py    # QTRAN学习器
+│   ├── 📁 modules/             # 神经网络模块
+│   ├── 📁 plan/                # 规划算法模块
+│   │   └── astar.py            # A*路径规划实现
+│   ├── 📁 runners/             # 训练运行器
+│   ├── custom_env.py           # 自定义AGV环境（主版本）
+│   ├── custom_env_v1.py        # 自定义AGV环境（v1版本）
+│   ├── custom_env_bak.py       # 自定义AGV环境备份
+│   ├── main.py                 # 主程序入口
+│   ├── run.py                  # 训练运行脚本
+│   ├── search.py               # 超参数搜索
+│   ├── service.py              # 服务接口
+│   └── test_env.py             # 环境测试脚本
+├── 📄 部署对接.md               # 部署对接文档
+├── 📄 env_requirements.txt     # 环境依赖配置
+├── 📄 install_sc2.sh           # StarCraft II安装脚本
+├── 📄 pac_requirements.txt     # PAC算法依赖
+├── 📄 plot_results.py          # 结果可视化工具
+├── 📄 README.md                # 项目说明文档
+├── 📄 requirements.txt         # 主要依赖包
+├── 📄 run_debug.py             # 调试运行脚本
+└── 📄 run.sh                   # 运行脚本

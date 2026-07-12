@@ -1,0 +1,61 @@
+# 解耦版本的默认配置
+# 完全独立于AGV-main/src项目
+
+# 运行器配置
+runner: "episode"
+
+# 控制器配置
+mac: "basic_mac"
+
+# 环境配置
+env: "gymma"
+common_reward: True
+reward_scalarisation: "sum"
+
+# 环境参数
+env_args:
+  key: "custom_env:r-bsd_hik-2agnormal-v2"
+  time_limit: 2000
+  train_mode: False
+
+# 批次大小
+batch_size_run: 1
+
+# 设备配置
+use_cuda: true
+
+# 学习参数
+lr: 0.0005
+hidden_dim: 128
+
+# 学习器配置
+learner: "ppo_learner"
+
+# 模型路径
+checkpoint_path: "/root/AGV-main2617/fastapi_test/models/mappo_model"
+
+# 随机种子
+seed: 991486068
+
+# 测试配置
+test_nepisode: 20
+test_interval: 2000
+test_greedy: True
+
+# 日志配置
+log_interval: 2000
+runner_log_interval: 2000
+learner_log_interval: 2000
+
+# 其他参数
+t_max: 10000
+buffer_cpu_only: false
+gamma: 0.99
+batch_size: 32
+buffer_size: 32
+grad_norm_clip: 10
+
+# 智能体参数
+agent: "rnn"
+obs_agent_id: true
+obs_last_action: true

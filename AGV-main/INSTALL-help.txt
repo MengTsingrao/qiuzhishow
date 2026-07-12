@@ -1,0 +1,80 @@
+以下是使用visual studio code安装服务器相关服务的步骤：
+在官网安装VScode，然后打开
+点击左侧的扩展，安装
+1、chinese（simplified）
+中文汉化
+2、Remote-SSH
+服务器相关扩展
+
+在打开vpn的情况下，点击左下角蓝色小方块（形状为><的蓝色方块）
+然后他让你输入什么就输入什么，主要是端口号（10.18.57.171），邮箱和密码
+注意系统选择linux
+之后等一会儿就应该连接成功了
+最后把你要的文件传入服务器
+
+
+
+然后可以打开一个文件，并打开终端开启下面的操作
+
+以下都是安装conda的步骤：
+第一步下载miniconda
+
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+
+第二步安装miniconda
+
+bash Miniconda3-latest-Linux-x86_64.sh
+
+第三步手动将conda路径添加到path，例如我的安装路径是默认的，代码如下
+
+export PATH="/Data/yingpengxiang/miniconda3/bin:$PATH"
+
+然后测试conda是否可用
+
+conda --version
+
+第四步 第三步的conda路径是临时的，我们需要永久修复，将路劲添加到~/.bashrc
+
+nano ~/.bashrc
+
+在文件末尾添加以下行，注意地址填自己的，拿我的打样
+
+export PATH="/Data/yingpengxiang/miniconda3/bin:$PATH"
+
+保存并退出（Ctrl+O → Enter → Ctrl+X），然后运行：
+
+source ~/.bashrc  # 立即生效
+
+
+以下都是环境的安装：
+
+conda create -n agv  python=3.10 -y
+（此处的-n 之后接的是环境名，你们可以自己定义，我这边取的名字是agv）
+
+conda activate agv
+（这句命令要熟悉，是激活环境的办法，每次启动服务器，bash完之后都需要激活环境）
+
+安装pytorch
+conda install pytorch==1.13.1 torchvision==0.14.1 torchaudio==0.13.1 -c pytorch
+
+确认pytorch的安装情况
+python -c "import torch; print(f'PyTorch {torch.__version__}, CUDA: {torch.cuda.is_available()}')"
+
+
+
+安装cuda
+conda install cudatoolkit=11.7 -c nvidia
+export LD_LIBRARY_PATH=/usr/local/cuda-11.7/lib64:$LD_LIBRARY_PATH
+
+安装cuda版本的pytorch
+pip install torch==1.13.1+cu117 torchvision==0.14.1+cu117 torchaudio==0.13.1 --extra-index-url https://download.pytorch.org/whl/cu117
+
+安装相关依赖
+pip install torch-scatter -f https://data.pyg.org/whl/torch-1.13.1+cpu.html
+pip install einops
+pip install torch-scatter -f https://data.pyg.org/whl/torch-1.13.1+cpu.html
+这里同时可以安装项目readme中的内容
+
+降级numpy（因为默认版本的numpy等级太高和我们的pytorch版本不匹配）
+pip install numpy==1.23.5 --force-reinstall
+

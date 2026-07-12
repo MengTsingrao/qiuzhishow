@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  python-app:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - DEBUG=False
+      - PORT=5000
+    volumes:
+      - ./app.py:/app/app.py
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  python-app-dev:
+    build: .
+    ports:
+      - "5001:5000"
+    environment:
+      - DEBUG=True
+      - PORT=5000
+    volumes:
+      - ./app.py:/app/app.py
+    command: python app.py

@@ -1,0 +1,115 @@
+/root/anaconda3/envs/pytorch-rl/lib/python3.11/site-packages/sacred/dependencies.py:11: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/root/AGV-main2617/AGV-main/src/envs/gymma.py:26: UserWarning: VMAS is not installed, so these environments will not be available! To install, run `pip install 'vmas[gymnasium]'`
+  warnings.warn(
+[DEBUG 2026-06-27 08:32:31] git.cmd Popen(['git', 'version'], cwd=/root/AGV-main2617/AGV-main, stdin=None, shell=False, universal_newlines=False)
+[DEBUG 2026-06-27 08:32:31] git.cmd Popen(['git', 'version'], cwd=/root/AGV-main2617/AGV-main, stdin=None, shell=False, universal_newlines=False)
+[DEBUG 2026-06-27 08:32:31] git.util sys.platform='linux', git_executable='git'
+[DEBUG 2026-06-27 08:32:31] git.util sys.platform='linux', git_executable='git'
+[DEBUG 2026-06-27 08:32:31] git.util sys.platform='linux', git_executable='git'
+[INFO 2026-06-27 08:32:31] root Saving to FileStorageObserver in results/sacred.
+[DEBUG 2026-06-27 08:32:35] pymarl Using capture mode "fd"
+[INFO 2026-06-27 08:32:35] pymarl Running command 'my_main'
+[INFO 2026-06-27 08:32:35] pymarl Started run with ID "1"
+[DEBUG 2026-06-27 08:32:35] pymarl Starting Heartbeat
+[DEBUG 2026-06-27 08:32:35] my_main Started
+[INFO 2026-06-27 08:32:35] my_main Experiment Parameters:
+[INFO 2026-06-27 08:32:35] my_main 
+
+{   'action_selector': 'soft_policies',
+    'add_value_last_step': True,
+    'agent': 'rnn',
+    'agent_output_type': 'pi_logits',
+    'batch_size': 10,
+    'batch_size_run': 10,
+    'buffer_cpu_only': False,
+    'buffer_size': 10,
+    'checkpoint_path': '',
+    'common_reward': True,
+    'critic_type': 'cv_critic',
+    'entropy_coef': 0.001,
+    'env': 'gymma',
+    'env_args': {   'key': 'custom_env:r-bsd_hik-4agnormal-v2',
+                    'pretrained_wrapper': None,
+                    'seed': 234151790,
+                    'time_limit': 500,
+                    'verbose': False},
+    'epochs': 4,
+    'eps_clip': 0.2,
+    'evaluate': False,
+    'gamma': 0.99,
+    'grad_norm_clip': 10,
+    'hidden_dim': 128,
+    'hypergroup': None,
+    'label': 'default_label',
+    'learner': 'ppo_learner',
+    'learner_log_interval': 10000,
+    'load_step': 0,
+    'local_results_path': 'results',
+    'log_interval': 50000,
+    'lr': 0.0005,
+    'mac': 'basic_mac',
+    'mask_before_softmax': True,
+    'name': 'mappo',
+    'obs_agent_id': True,
+    'obs_individual_obs': False,
+    'obs_last_action': False,
+    'optim_alpha': 0.99,
+    'optim_eps': 1e-05,
+    'q_nstep': 10,
+    'render': False,
+    'repeat_id': 1,
+    'reward_scalarisation': 'sum',
+    'runner': 'parallel',
+    'runner_log_interval': 10000,
+    'save_model': True,
+    'save_model_interval': 50000,
+    'save_replay': False,
+    'seed': 234151790,
+    'standardise_returns': False,
+    'standardise_rewards': False,
+    't_max': 20050000,
+    'target_update_interval_or_tau': 0.01,
+    'test_greedy': True,
+    'test_interval': 50000,
+    'test_nepisode': 100,
+    'use_cuda': True,
+    'use_rnn': False,
+    'use_tensorboard': False,
+    'use_wandb': False,
+    'wandb_mode': 'offline',
+    'wandb_project': None,
+    'wandb_save_model': False,
+    'wandb_team': None}
+
+/root/anaconda3/envs/pytorch-rl/lib/python3.11/site-packages/torch/cuda/__init__.py:215: UserWarning: 
+NVIDIA GeForce RTX 5070 Laptop GPU with CUDA capability sm_120 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_50 sm_60 sm_70 sm_75 sm_80 sm_86 sm_90.
+If you want to use the NVIDIA GeForce RTX 5070 Laptop GPU GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  warnings.warn(
+/root/anaconda3/envs/pytorch-rl/lib/python3.11/site-packages/sacred/stdout_capturing.py:179: UserWarning: tee_stdout.wait timeout. Forcibly terminating.
+  warnings.warn("tee_stdout.wait timeout. Forcibly terminating.")
+/root/anaconda3/envs/pytorch-rl/lib/python3.11/site-packages/sacred/stdout_capturing.py:185: UserWarning: tee_stderr.wait timeout. Forcibly terminating.
+  warnings.warn("tee_stderr.wait timeout. Forcibly terminating.")
+[DEBUG 2026-06-27 08:32:39] pymarl Stopping Heartbeat
+[ERROR 2026-06-27 08:32:39] pymarl Failed after 0:00:04!
+Traceback (most recent calls WITHOUT Sacred internals):
+  File "src/main.py", line 44, in my_main
+    run(_run, config, _log)
+  File "/root/AGV-main2617/AGV-main/src/run.py", line 68, in run
+    run_sequential(args=args, logger=logger)
+  File "/root/AGV-main2617/AGV-main/src/run.py", line 129, in run_sequential
+    buffer = ReplayBuffer(
+             ^^^^^^^^^^^^^
+  File "/root/AGV-main2617/AGV-main/src/components/episode_buffer.py", line 210, in __init__
+    super(ReplayBuffer, self).__init__(scheme, groups, buffer_size, max_seq_length, preprocess=preprocess, device=device)
+  File "/root/AGV-main2617/AGV-main/src/components/episode_buffer.py", line 28, in __init__
+    self._setup_data(self.scheme, self.groups, batch_size, max_seq_length, self.preprocess)
+  File "/root/AGV-main2617/AGV-main/src/components/episode_buffer.py", line 75, in _setup_data
+    self.data.transition_data[field_key] = th.zeros((batch_size, max_seq_length, *shape), dtype=dtype, device=self.device)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: no kernel image is available for execution on the device
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
